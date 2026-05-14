@@ -1,0 +1,420 @@
+.reports-dashboard {
+  width: 100%;
+  background-color: transparent;
+}
+
+/* Header Section */
+.dashboard-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.dashboard-heading {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.dashboard-subtitle {
+  color: #475569;
+  font-size: 1.1rem;
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-export {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.1);
+}
+
+.btn-export:hover {
+  background-color: #1D4ED8;
+  transform: translateY(-1px);
+}
+
+.btn-export.secondary {
+  background-color: #F3F4F6;
+  color: #0F172A;
+  border: 1px solid #E2E8F0;
+  box-shadow: none;
+}
+
+.btn-export.secondary:hover {
+  background-color: #E2E8F0;
+}
+
+/* Insights Banner */
+.insights-banner {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding: 1.25rem;
+  background: #FFFFFF;
+  border-radius: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  border: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.insight-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: #475569;
+  flex: 1;
+  min-width: 280px;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+}
+
+.insight-item.light-blue {
+  background-color: #F8FAFC;
+}
+
+.insight-item.light-green {
+  background-color: #EFF6FF;
+}
+
+.insight-item strong {
+  color: #0F172A;
+}
+
+.insight-icon {
+  min-width: 32px;
+  height: 32px;
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+}
+
+.insight-icon.blue-icon { color: #2563EB; background: #F8FAFC; }
+.insight-icon.green-icon { color: #1D4ED8; background: #EFF6FF; }
+
+/* KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  transition: all 0.3s;
+  border: 1px solid #E2E8F0;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.04);
+}
+
+.kpi-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-blue-light { background: #F8FAFC; }
+.text-blue { color: #2563EB; }
+
+.bg-green-light { background: #EFF6FF; }
+.text-green { color: #1D4ED8; }
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0F172A;
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.kpi-label {
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.kpi-trend {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  margin-left: 0.75rem;
+}
+
+.kpi-trend.up { background: #EFF6FF; color: #065F46; }
+
+/* Charts */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.chart-card {
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  border: 1px solid #E2E8F0;
+}
+
+.chart-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 1.5rem;
+}
+
+.chart-wrapper {
+  height: 300px;
+}
+
+/* Sections */
+.section-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Companies Grid */
+.company-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+  transition: all 0.2s;
+}
+
+.company-row:hover {
+  background: #F8FAFC;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.company-logo-circle {
+  width: 48px;
+  height: 48px;
+  background: #F8FAFC;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #2563EB;
+}
+
+.company-name {
+  display: block;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.company-count {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+/* Spotlight Selection / Alumni Grid */
+.spotlight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.filters-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  min-width: 260px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem 2.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.search-box input:focus { border-color: #3B82F6; }
+.search-icon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #475569;
+}
+
+.filter-dropdown {
+  position: relative;
+}
+
+.filter-dropdown select {
+  padding: 0.6rem 2rem 0.6rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  color: #111827;
+}
+
+.filter-icon {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #475569;
+}
+
+.alumni-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.alumni-profile-card {
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  border: 1px solid #E5E7EB;
+  transition: all 0.2s;
+}
+
+.alumni-profile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.04);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #F3F4F6;
+  color: #2563EB;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #E5E7EB;
+}
+
+.profile-titles h3 { margin: 0; color: #111827; font-size: 1.1rem; }
+.profile-titles .role { margin: 0; color: #6B7280; font-size: 0.9rem; }
+.profile-titles .company { font-size: 0.85rem; color: #60A5FA; font-weight: 500; margin-top: 0.2rem; }
+.inline-mr { display: inline-block; margin-right: 0.2rem; vertical-align: -2px; }
+
+.profile-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  background: #F9FAFB;
+  color: #6B7280;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid #E5E7EB;
+}
+
+.view-profile-btn {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 0.5rem;
+  background: #F9FAFB;
+  color: #2563EB;
+  border: 1px solid #DBEAFE;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.view-profile-btn:hover {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+}
+
+@media (max-width: 900px) {
+  .charts-grid { grid-template-columns: 1fr; }
+  .dashboard-header-container { flex-direction: column; gap: 1.5rem; }
+}

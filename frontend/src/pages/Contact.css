@@ -1,0 +1,16 @@
+.contact-container {
+  padding-bottom: 4rem;
+}
+
+.info-card {
+  padding: 1.5rem;
+}
+
+.ml-10 {
+  margin-left: 2.5rem;
+}
+
+.hover-underline:hover {
+  text-decoration: underline;
+  color: var(--primary-color);
+}

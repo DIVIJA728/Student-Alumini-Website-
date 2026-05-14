@@ -1,0 +1,100 @@
+.hero-section {
+  background: linear-gradient(rgba(10, 37, 64, 0.8), rgba(10, 37, 64, 0.9)), url('/kec-campus.png') no-repeat center center/cover;
+  min-height: 80vh;
+  color: white;
+  padding: 6rem 1rem;
+  border-radius: var(--radius-lg);
+  margin: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  margin: 0;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #fff, var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle-sub {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  opacity: 0.9;
+}
+
+.hero-description {
+  font-size: 1.4rem;
+  max-width: 700px;
+  margin: 1.5rem auto 2.5rem;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.btn-lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  border-radius: var(--radius-md);
+}
+
+.btn-outline-lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  border-radius: var(--radius-md);
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+}
+
+.btn-outline-lg:hover {
+  background: white;
+  color: var(--primary-color);
+}
+
+.section-badge {
+  display: inline-block;
+  padding: 0.25rem 1rem;
+  background: rgba(10, 37, 64, 0.05);
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: var(--radius-full);
+}
+
+.icon-box-sm {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.bg-primary-light { background: rgba(10, 37, 64, 0.1); }
+.bg-secondary-light { background: rgba(5, 150, 105, 0.1); }
+.bg-accent-light { background: rgba(212, 175, 55, 0.1); }
+
+.event-banner-card {
+  display: flex;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-banner-card:hover {
+  transform: scale(1.02);
+}
+
+.bg-primary { background-color: var(--primary-color); }
+.py-12 { padding-top: 6rem; padding-bottom: 6rem; }
+.py-16 { padding-top: 8rem; padding-bottom: 8rem; }
+.py-20 { padding-top: 10rem; padding-bottom: 10rem; }
+
+.text-lg { font-size: 1.125rem; }
+.leading-relaxed { line-height: 1.7; }

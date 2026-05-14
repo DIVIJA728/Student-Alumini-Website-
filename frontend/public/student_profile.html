@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Alumni Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff2a85;
+            --secondary-color: #ff6eb4;
+            --bg-color: #fce4ec;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+            --error-color: #f44336;
+            --success-color: #4CAF50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-color), #fff0f5);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 35px rgba(255, 42, 133, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            box-sizing: border-box;
+            background-color: #fafafa;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--secondary-color);
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255, 42, 133, 0.1);
+        }
+
+        .form-group input:disabled {
+            background-color: #f0f0f0;
+            cursor: not-allowed;
+            color: #777;
+            border-color: #e0e0e0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 42, 133, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 42, 133, 0.4);
+        }
+
+        .btn.btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            box-shadow: none;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn.btn-outline:hover {
+            background: rgba(255, 42, 133, 0.05);
+            transform: translateY(0);
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .links a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* View Switching Animations */
+        .view {
+            display: none;
+            animation: slideUp 0.4s ease-out forwards;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            font-weight: 600;
+            font-size: 15px;
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background-color: var(--error-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toastMessage">Success!</div>
+
+    <div class="container">
+        <!-- ==================== LOGIN VIEW ==================== -->
+        <div id="loginView" class="view active">
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            <div class="links">
+                <a onclick="switchView('forgotView')">Forgot Password?</a>
+            </div>
+        </div>
+
+        <!-- ==================== FORGOT PASSWORD VIEW ==================== -->
+        <div id="forgotView" class="view">
+            <h2>Reset Password</h2>
+            
+            <!-- Step 1: Request Reset -->
+            <div id="forgotStep1">
+                <p style="text-align:center; color:#666; margin-bottom:25px; font-size:14px; line-height:1.5;">
+                    Enter your registered email address and we'll send you a link to reset your password.
+                </p>
+                <form id="forgotForm">
+                    <div class="form-group">
+                        <label for="resetEmail">Email Address</label>
+                        <input type="email" id="resetEmail" required placeholder="name@example.com">
+                    </div>
+                    <button type="button" class="btn" onclick="simulateOTP()">Send Reset Link</button>
+                    <div class="links">
+                        <a onclick="switchView('loginView')">Back to Sign In</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: New Password (Simulated after OTP) -->
+            <div id="forgotStep2" style="display:none;">
+                <p style="text-align:center; color:var(--success-color); margin-bottom:25px; font-size:14px; font-weight:500;">
+                    Link verified! Please enter your new password.
+                </p>
+                <form id="resetPasswordForm">
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" required placeholder="Enter new password (min. 6 chars)">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" required placeholder="Re-enter new password">
+                    </div>
+                    <button type="submit" class="btn">Update Password</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== PROFILE VIEW ==================== -->
+        <div id="profileView" class="view">
+            <h2>Student Profile</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="rollNo">Roll Number</label>
+                    <input type="text" id="rollNo" required placeholder="e.g., 20CS001">
+                </div>
+                
+                <div class="form-group">
+                    <label for="mobileNo">Mobile Number</label>
+                    <input type="text" id="mobileNo" required pattern="\d{10}" title="Please enter exactly 10 digits" maxlength="10" placeholder="10-digit mobile number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" required onchange="calculateBatch()">
+                        <option value="" disabled selected>Select Department</option>
+                        <option value="BSc">BSc (3 Years)</option>
+                        <option value="BE">BE (4 Years)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="startYear">Start Year</label>
+                    <select id="startYear" required onchange="calculateBatch()">
+                        <option value="" disabled selected>Select Start Year</option>
+                        <!-- Options generated by JavaScript -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="batchYear">Batch Year</label>
+                    <!-- Disabled attribute prevents manual editing -->
+                    <input type="text" id="batchYear" disabled placeholder="e.g., 2024-2027"> 
+                </div>
+
+                <div class="form-group">
+                    <label for="joinDate">Joining Company Date</label>
+                    <input type="date" id="joinDate" required>
+                </div>
+
+                <button type="submit" class="btn">Update Profile</button>
+                <button type="button" class="btn btn-outline" onclick="logout()">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // --- 1. UI Navigation & Helpers ---
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        let toastTimeout;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastMessage');
+            toast.textContent = message;
+            toast.className = 'toast ' + (isError ? 'error' : '') + ' show';
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- 2. Login Flow ---
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if(email && password) {
+                localStorage.setItem('token', 'mock-jwt-token'); // Set mock token for resume upload
+                showToast("Login Successful!");
+                switchView('profileView');
+                loadProfileData(); 
+            }
+        });
+
+        function logout() {
+            switchView('loginView');
+            document.getElementById('loginForm').reset();
+            showToast("Logged out successfully");
+            isDataLoaded = false; // Reset load state for next login
+        }
+
+        // --- 3. Forgot Password Flow ---
+        function simulateOTP() {
+            const email = document.getElementById('resetEmail').value;
+            if(!email || !email.includes('@')) {
+                showToast("Please enter a valid email", true);
+                return;
+            }
+            showToast("Reset link sent to " + email);
+            
+            // Simulate user clicking link from email 1.5s later
+            setTimeout(() => {
+                document.getElementById('forgotStep1').style.display = 'none';
+                document.getElementById('forgotStep2').style.display = 'block';
+            }, 1500);
+        }
+
+        document.getElementById('resetPasswordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if(newPass.length < 6) {
+                showToast("Password must be at least 6 characters", true);
+                return;
+            }
+
+            if(newPass !== confirmPass) {
+                showToast("Passwords do not match", true);
+                return;
+            }
+
+            showToast("Password updated successfully!");
+            
+            // Reset forms and navigate back to login
+            setTimeout(() => {
+                document.getElementById('forgotStep1').style.display = 'block';
+                document.getElementById('forgotStep2').style.display = 'none';
+                document.getElementById('forgotForm').reset();
+                document.getElementById('resetPasswordForm').reset();
+                switchView('loginView');
+            }, 1000);
+        });
+
+        // --- 4. Profile Operations ---
+        
+        // Populate Start Year dropdown (2000 - 2030)
+        const startYearSelect = document.getElementById('startYear');
+        for(let year = 2000; year <= 2030; year++) {
+            let option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            startYearSelect.appendChild(option);
+        }
+
+        // Auto-calculate Batch Year based on Department and Start Year
+        function calculateBatch() {
+            const department = document.getElementById('department').value;
+            const startYearStr = document.getElementById('startYear').value;
+            
+            if(department && startYearStr) {
+                const startYear = parseInt(startYearStr);
+                let duration = 0;
+                
+                if(department === 'BSc') {
+                    duration = 3;
+                } else if(department === 'BE') {
+                    duration = 4;
+                }
+                
+                const endYear = startYear + duration;
+                document.getElementById('batchYear').value = `${startYear}-${endYear}`;
+            } else {
+                document.getElementById('batchYear').value = "";
+            }
+        }
+
+        // Mock Database for previously saved Profile Data
+        let mockProfileData = {
+            rollNo: "21BE050",
+            mobileNo: "9876543210",
+            department: "BE",
+            startYear: "2021",
+            joinDate: "2025-06-01"
+        };
+
+        let isDataLoaded = false;
+
+        // Load previously saved data into the form when profile view is opened
+        function loadProfileData() {
+            if(!isDataLoaded) {
+                document.getElementById('rollNo').value = mockProfileData.rollNo;
+                document.getElementById('mobileNo').value = mockProfileData.mobileNo;
+                document.getElementById('department').value = mockProfileData.department;
+                document.getElementById('startYear').value = mockProfileData.startYear;
+                document.getElementById('joinDate').value = mockProfileData.joinDate;
+                
+                calculateBatch();
+                isDataLoaded = true;
+            }
+        }
+
+        // Handle Profile Update Submission
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Manual validation check for exactly 10 digits
+            const mobile = document.getElementById('mobileNo').value;
+            if(!/^\d{10}$/.test(mobile)) {
+                showToast("Mobile number must be exactly 10 digits", true);
+                return;
+            }
+
+            // Update our local mock data "database"
+            mockProfileData = {
+                rollNo: document.getElementById('rollNo').value,
+                mobileNo: document.getElementById('mobileNo').value,
+                department: document.getElementById('department').value,
+                startYear: document.getElementById('startYear').value,
+                joinDate: document.getElementById('joinDate').value
+            };
+
+            showToast("Profile Updated Successfully!");
+        });
+    </script>
+</body>
+</html>
